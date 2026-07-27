@@ -1,9 +1,20 @@
 namespace TicTacToe;
 public class TicTacToe
 {
-    // Here will be define all variables and methods
+    char [,] board = new char [3, 3];
     public void PlayGame()
     {
         // Here will start a magic of game
+    }
+
+    private void InitializeBoard()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                board[i, j] = '.';
+            }
+        }
     }
 }
