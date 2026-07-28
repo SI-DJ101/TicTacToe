@@ -1,3 +1,5 @@
+using System;
+
 namespace TicTacToe;
 public class TicTacToe
 {
@@ -25,14 +27,42 @@ public class TicTacToe
         {
             for (int j = 0; j < 3; j++)
             {
-                System.Console.Write(board[i, j]);
+                Console.Write(board[i, j]);
             }
-            System.Console.WriteLine();
+            Console.WriteLine();
         }
     }
 
     private void SwitchPlayer()
     {
         currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
+    }
+
+    private void TakeTurn()
+    {
+        int row = -1, column = -1;
+        bool isValidInput = false;
+
+        while(!isValidInput)
+        {
+            Console.WriteLine($"Player {currentPlayer}");
+            Console.WriteLine("Select row (1-3): ");
+            isValidInput = int.TryParse(Console.ReadLine(), out row) && row >= 1 && row <= 3;
+
+            if (isValidInput)
+            {
+                Console.WriteLine("Select column (1-3)");
+                isValidInput = int.TryParse(Console.ReadLine(), out column) && column >= 1 && column <= 3;
+            }
+
+            if (!isValidInput || board[row - 1, column - 1] != '.')
+            {
+                Console.WriteLine("Selected position is wrong. Try again");
+                isValidInput = false;
+            }
+        }
+
+        // Update board
+        board[row - 1, column -1] = currentPlayer;
     }
 }
