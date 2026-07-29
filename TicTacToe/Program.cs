@@ -6,7 +6,5 @@ internal class Program
         TicTacToe game = new TicTacToe();
         
         game.PlayGame();
-
-        Console.ReadLine();
     }
 }

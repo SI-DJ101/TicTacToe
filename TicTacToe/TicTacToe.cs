@@ -7,7 +7,38 @@ public class TicTacToe
     char [,] board = new char [3, 3];
     public void PlayGame()
     {
-        // Here will start a magic of game
+        bool isWinner = false;
+        bool isTie = false;
+
+        InitializeBoard();
+
+        do
+        {
+            Console.Clear();
+            PrintBoard();
+            TakeTurn();
+            isWinner = CheckForWinner();
+
+            if (isWinner)
+            {
+                Console.Clear();
+                PrintBoard();
+                Console.WriteLine($"Congratulations player {currentPlayer}. You won!");
+                break;
+            }
+
+            isTie = CheckForTie();
+            if (isTie)
+            {
+                Console.Clear();
+                PrintBoard();
+                Console.WriteLine($"Game over! It's a tie.");
+                break;
+            }
+
+            SwitchPlayer();
+
+        } while (!isWinner && !isTie);
     }
 
     private void InitializeBoard()
