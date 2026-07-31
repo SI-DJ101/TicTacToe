@@ -7,38 +7,53 @@ public class TicTacToe
     char [,] board = new char [3, 3];
     public void PlayGame()
     {
-        bool isWinner = false;
-        bool isTie = false;
-
-        InitializeBoard();
-
-        do
+        bool playAgain = true;
+        
+        while (playAgain)
         {
-            Console.Clear();
-            PrintBoard();
-            TakeTurn();
-            isWinner = CheckForWinner();
-
-            if (isWinner)
+            bool isWinner = false;
+            bool isTie = false;
+    
+            InitializeBoard();
+    
+            do
             {
                 Console.Clear();
                 PrintBoard();
-                Console.WriteLine($"Congratulations player {currentPlayer}. You won!");
-                break;
-            }
+                TakeTurn();
+                isWinner = CheckForWinner();
+    
+                if (isWinner)
+                {
+                    Console.Clear();
+                    PrintBoard();
+                    Console.WriteLine($"Congratulations player {currentPlayer}. You won!");
+                    break;
+                }
+    
+                isTie = CheckForTie();
+                if (isTie)
+                {
+                    Console.Clear();
+                    PrintBoard();
+                    Console.WriteLine($"Game over! It's a tie.");
+                    break;
+                }
+    
+                SwitchPlayer();
+    
+            } while (!isWinner && !isTie);
 
-            isTie = CheckForTie();
-            if (isTie)
-            {
-                Console.Clear();
-                PrintBoard();
-                Console.WriteLine($"Game over! It's a tie.");
-                break;
-            }
+            playAgain = AskToPlayAgain();
+        }
+    }
 
-            SwitchPlayer();
+    private bool AskToPlayAgain()
+    {
+        Console.WriteLine("Would you like to try again? (yes/no)");
 
-        } while (!isWinner && !isTie);
+        var answer = Console.ReadLine()?.ToLower();
+        return answer == "tak";
     }
 
     private void InitializeBoard()
